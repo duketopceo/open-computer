@@ -17,33 +17,33 @@ that needs an explicit owner decision. Enforced by `tests/unit/test_spend_rule.p
 
 ## Phases
 
-| Phase | Theme | Exit criterion |
-|---|---|---|
-| P0 | Truth, decisions, CI | docs match code; name/router/fsproto/model-list decisions recorded; hosted CI green |
-| P1 | Deterministic test hardening | weak checks fixed (each row fails against a broken fake); zero skips in CI |
-| P2 | Core features | cost-capped `oc run` replays 3 golden tasks; gate cannot be replayed or bypassed; placement table done |
-| P3 | UX, brand | logo signed off; console v2 per the design; a11y gates |
-| P5 | Marketplaces | Skill, Claude Code plugin, MCP Registry, Codex, Cursor |
-| P4 / P6 | Later / remote | durability, browser worker, evals; remote MCP only with a threat model |
+| Phase | Theme | Status | Exit criterion |
+|---|---|---|---|
+| P0 | Truth, decisions, CI | Partial | docs match code; name/router/fsproto/model-list decisions recorded; hosted CI green |
+| P1 | Deterministic test hardening | Partial | weak checks fixed (each row fails against a broken fake); zero skips in CI |
+| P2 | Core features | Partial | cost-capped `oc run` replays 3 golden tasks; gate cannot be replayed or bypassed; placement table done |
+| P3 | UX, brand | Partial | logo signed off; console v2 per the design; a11y gates |
+| P5 | Marketplaces | Open | Skill, Claude Code plugin, MCP Registry, Codex, Cursor |
+| P4 / P6 | Later / remote | Open | durability, browser worker, evals; remote MCP only with a threat model |
 
 ## Numbering map
 
 Three earlier schemes are retired. Merged PR titles keep their old labels; this table is the translation.
 
-| Backlog id | What | PR #1 id | PR #6 id | Landed as |
-|---|---|---|---|---|
-| OC-006 | Conformance harness (R1-R7) | U0 | U3 | #3 |
-| OC-007 | fs-protocol spec v0.1 | U1 (spec) | deferred (KTD5) | #4 |
-| OC-008 | fsproto reference implementation | U1 | deferred (KTD5) | #5 (stacked; on main via #8) |
-| OC-009 | Execplane, live CubeSandbox adapter | U2 | U6 (reduced) | #8 |
-| OC-010 | Escalation gate (PII, audit, console) | U3 | U7 | #7 (stacked; on main via #8) |
-| OC-011 | Router service | U4 | U9 (partly) | #10 |
-| OC-012 | Ops view, passkey gate, workplace shell | n/a | n/a | #9, #11 (F-AUTH), #12 (F1), #17 (Silver Lining console) |
-| OC-013 | Router bench | E2 | n/a | #2 |
-| OC-014 | Program roadmap, design, logo proposal | n/a | U1 | #6 |
-| OC-036 | Placement policy | U5 | U9 | #15 (commit label "OC-2") |
-| OC-040 | Orchestrator glue (vertical slice, partial) | U6 | U8 | #16 (commit label "OC-3") |
-| n/a | Agentflow audit fixes (fail-closed budget, forge-proof audit, lease) | n/a | n/a | #14 |
+| Backlog id | What | Status | PR #1 id | PR #6 id | Landed as |
+|---|---|---|---|---|---|
+| OC-006 | Conformance harness (R1-R7) | Merged | U0 | U3 | #3 |
+| OC-007 | fs-protocol spec v0.1 | Merged | U1 (spec) | deferred (KTD5) | #4 |
+| OC-008 | fsproto reference implementation | Merged | U1 | deferred (KTD5) | #5 (stacked; on main via #8) |
+| OC-009 | Execplane, live CubeSandbox adapter | Merged | U2 | U6 (reduced) | #8 |
+| OC-010 | Escalation gate (PII, audit, console) | Merged | U3 | U7 | #7 (stacked; on main via #8) |
+| OC-011 | Router service | Merged | U4 | U9 (partly) | #10 |
+| OC-012 | Ops view, passkey gate, workplace shell | Merged | n/a | n/a | #9, #11 (F-AUTH), #12 (F1), #17 (Silver Lining console) |
+| OC-013 | Router bench | Merged | E2 | n/a | #2 |
+| OC-014 | Program roadmap, design, logo proposal | Merged | n/a | U1 | #6 |
+| OC-036 | Placement policy | Merged | U5 | U9 | #15 (commit label "OC-2") |
+| OC-040 | Orchestrator glue (vertical slice, partial) | Merged | U6 | U8 | #16 (commit label "OC-3") |
+| n/a | Agentflow audit fixes (fail-closed budget, forge-proof audit, lease) | Merged | n/a | n/a | #14 |
 
 Commit labels "OC-2" and "OC-3" on #15 and #16 were local run labels, not backlog ids. PR #1's U7
 (Khan adapter and Temporal) is OC-043/OC-044. PR #6's U10-U18 map to OC-032/033 (U10), OC-046 (U11),
@@ -55,7 +55,7 @@ OC-048 (U12), OC-045 (U13), OC-030 (U14), OC-042/043 (U15), none (U16 docketry f
 | Id | Phase | Unit | Status |
 |---|---|---|---|
 | OC-001 | P0 | Reconcile docs with code: rebase PR #6, fix stale README/ROADMAP/ARCHITECTURE_MAP | done (#18); README and this board refreshed again on 2026-10-29 |
-| OC-002 | P0 | Decide and record: name, router (keep/shrink/delete), fsproto (keep), Anthropic models in TIER_MODELS | options written: docs/decisions-options.md (owner decides) |
+| OC-002 | P0 | Decide and record: name, router (keep/shrink/delete), fsproto (keep), Anthropic models in TIER_MODELS | open — options written: docs/decisions-options.md (owner decides) |
 | OC-003 | P0 | Packaging: pyproject.toml, uv.lock, pinned Python, remove sys.path hacks | partial: pyproject.toml + uv.lock + pytest/ruff config (#22); sys.path hacks remain |
 | OC-004 | P0 | CI: GitHub-hosted workflow (public repo, free runners) | done (#22): hosted ubuntu-latest, SHA-pinned actions, pull_request only; python and console-e2e jobs; mypy not configured, not added |
 | OC-005 | P0 | Determinism guard: random order x20, frozen/foreign clock, matrix-vs-docs drift check | open |
@@ -144,16 +144,16 @@ Chat agent product (plan: `docs/plans/2026-10-31-003-feat-chat-agent-product-pla
 | OC-084 | P4 | Automations post to threads; retire the goal-run DAG | open |
 | OC-085 | P2 | `oc` CLI chat and threads (absorbs OC-039) | open |
 | OC-086 | P3 | Silver Lining neutral tokens as the one console theme (dark, light, system default plus toggle) | done (vendored from Tallyline main 43d2675; `oc-scale.css` holds the scale) |
-| OC-087 | P3 | Curated model catalog: orchestrator and worker pickers, ceiling and spend-rule test | catalog, loader, `GET /api/models`, `TIER_MODELS` and effort presets derived from it, worker default replaces the hard-coded id; open: the pickers (U21) and the subagent allow-list. Open owner call: Grok 4.7 publishes at $2.20/$6.60, above the $1.60/$4.80 ceiling, so it is `above_ceiling` and out of every level, as are Gemini 4 Hydrogen and Carbon. Each effort level owns three open-weight models (primary plus two fallbacks) and no level shares a model; High is `z-ai/glm-5.3` (table in README) |
+| OC-087 | P3 | Curated model catalog: orchestrator and worker pickers, ceiling and spend-rule test | partial: catalog, loader, `GET /api/models`, `TIER_MODELS` and effort presets derived from it, worker default replaces the hard-coded id; open: the pickers (U21) and the subagent allow-list. Open owner call: Grok 4.7 publishes at $2.20/$6.60, above the $1.60/$4.80 ceiling, so it is `above_ceiling` and out of every level, as are Gemini 4 Hydrogen and Carbon. Each effort level owns three open-weight models (primary plus two fallbacks) and no level shares a model; High is `z-ai/glm-5.3` (table in README) |
 | OC-088 | P3 | Home composer: effort + Advanced progressive disclosure, dictation, optional catalog pickers when ready; no Search/Computer mode toggle | open: pickers; Search/Computer toggle rejected — see `docs/plans/2026-11-06-1222-feat-everyday-chat-ui-plan.md` (KTD1) |
 | OC-089 | P3 | Finish the React move: run pages ported, cutover, operator pages under Developer | open |
 | OC-090 | P3 | Projects, pinned threads, notifications bell and thread search | open |
 | OC-091 | P3 | Usage view from the cost ledger | open |
-| OC-093 | P3 | Delete, archive and bulk-clear for runs and chats, so the rail never fills with junk | runs: #109; chats: this PR |
-| OC-095 | P3 | Dev telemetry spine: per-run event stream, events API and JSONL export (dev mode) | #118 |
-| OC-096 | P3 | Live run timeline (dev mode): per-step model, router, cost, waits, commands and errors from the run event stream; virtualized; JSONL export; dev-trace switch with a content-capture warning | this PR |
-| OC-092 | P3 | Cloudflare-hosted console frontend: Worker serves `ui/dist` and proxies `/api/*` (incl. SSE) to the tunnel, offline screen, Access policy | plan: docs/plans/2026-11-01-001-feat-cloudflare-hosted-frontend-plan.md (awaiting owner OK) |
-| OC-097 | P3 | UI baseline and public demo: flat canvas (shader retired), original icon set, type scale, focus, keyboard, states, 390/1440; fixtures-only demo build behind Cloudflare Access (runbook, not deployed) | plan: docs/plans/2026-11-10-0109-feat-ui-baseline-public-demo-plan.md; PR open (draft). Production backend: owner decision pending |
+| OC-093 | P3 | Delete, archive and bulk-clear for runs and chats, so the rail never fills with junk | partial: runs: #109; chats: this PR |
+| OC-095 | P3 | Dev telemetry spine: per-run event stream, events API and JSONL export (dev mode) | landed (#118) |
+| OC-096 | P3 | Live run timeline (dev mode): per-step model, router, cost, waits, commands and errors from the run event stream; virtualized; JSONL export; dev-trace switch with a content-capture warning | partial: implemented in PR (this PR) |
+| OC-092 | P3 | Cloudflare-hosted console frontend: Worker serves `ui/dist` and proxies `/api/*` (incl. SSE) to the tunnel, offline screen, Access policy | open — plan: docs/plans/2026-11-01-001-feat-cloudflare-hosted-frontend-plan.md (awaiting owner OK) |
+| OC-097 | P3 | UI baseline and public demo: flat canvas (shader retired), original icon set, type scale, focus, keyboard, states, 390/1440; fixtures-only demo build behind Cloudflare Access (runbook, not deployed) | open — plan: docs/plans/2026-11-10-0109-feat-ui-baseline-public-demo-plan.md; PR open (draft). Production backend: owner decision pending |
 | OC-098 | P2 | Skill catalog: loader, declared capability vocabulary, run-side resolution | partial: `services/skills/` (one directory per skill with a `SKILL.md`), a vocabulary that names each capability's enforcement site, `/api/skills` reporting the catalog with a `degraded` status, a refusal before a run's first dispatch when the build cannot provide a declared token, and `skills.ndjson` recording what each run resolved; two seed skills. A refusal writes no `plan.json` and marks its plan cancelled, so `recover` does not adopt it and `resume` cannot re-drive it after a restart. `sandbox` is answered by the SDK the selected backend boots with plus its control-plane URL, not by a constant; `cross-repo-read` is scoped `applies_to: device` because reading a local checkout is not a microVM job. **Gap:** a resolved body is not injected into the worker prompt, so nothing the catalog resolves changes what the model reads yet. Plan: `docs/plans/2026-11-13-2336-feat-oc-skill-catalog-and-provisioning-plan.md` |
 | OC-099 | P2 | Provisioning integrity: the image installs only hash-verified packages | shipped: a generated `requirements.txt` (654 `--hash=sha256:` lines over the runtime extras) installed under `--require-hashes`, plus a separate `deploy/server-001/requirements-vcs.txt` for `jev-compact`, whose integrity guarantee is its full commit pin because pip cannot hash a git source. `temporalio` is a `durable` extra, so the optional-import contract in `services/opsview/goalruns.py` survives. Freshness, pin and a real round-trip install are tested; CI has a `provisioning` job registered in `deploy/approved_deploy.py` `REQUIRED_JOBS` |
 | OC-100 | P2 | Workspace archive listing bounds | shipped: input size, entry count and accumulated listing are capped in `services/workspace/caps.py`, and a declared entry count is read from the end-of-central-directory record before `zipfile` opens the archive, because `ZipFile.__init__` materializes the whole directory on open. An over-bound archive is a 422 rather than an unbounded read. The declared count is attacker-controlled (measured: patching it to 1 in a 110,000-entry archive still costs ~60 MB inside `ZipFile()`), so the per-entry walk is the bound that holds and the header read is only an early exit. Deliberately not a decompression guard: nothing in this tree extracts an entry |
@@ -165,30 +165,30 @@ Cloudflare account. The sections above describe the earlier stack and stay as hi
 
 ### Landed
 
-| Area | What | PRs |
-|---|---|---|
-| Plan and core | v1 plan; TypeScript agent core; Cloudflare deploy-as-code; live setup wizard and `oc doctor` | #165, #167, #169 |
-| Runtime | Self-hosted daemon, local-only mode, real model prices, IT policy file, OpenTelemetry | #170 |
-| Integrations | Harness choice (Built-in / Hermes / OpenCode), the official OpenRouter SDK with account data, Sign in with Cloudflare | #171 |
-| AI Gateway | Model calls through the `open-computer` gateway via the Workers AI binding, with a direct fallback | #172 |
-| Desktop UX | Sign-in feedback (#173); scroll and layout (#174); zero-typing onboarding (#175); chat-first workspace with a live Computer panel (#176); full Settings page (#177) | #173–#177 |
-| CI/CD | Release builds (x86_64 and aarch64) with an installer; gated core deploy; `make lint-lessons` with 9 encoded checks | #178 |
-| In review | Live fixes: logging, keyring and auto-connect, task history, `--self-test`, harness model ids, stale-token re-adopt, 409 handling | #179 |
+| Area | What | Status | PRs |
+|---|---|---|---|
+| Plan and core | v1 plan; TypeScript agent core; Cloudflare deploy-as-code; live setup wizard and `oc doctor` | Merged | #165, #167, #169 |
+| Runtime | Self-hosted daemon, local-only mode, real model prices, IT policy file, OpenTelemetry | Merged | #170 |
+| Integrations | Harness choice (Built-in / Hermes / OpenCode), the official OpenRouter SDK with account data, Sign in with Cloudflare | Merged | #171 |
+| AI Gateway | Model calls through the `open-computer` gateway via the Workers AI binding, with a direct fallback | Merged | #172 |
+| Desktop UX | Sign-in feedback (#173); scroll and layout (#174); zero-typing onboarding (#175); chat-first workspace with a live Computer panel (#176); full Settings page (#177); Get started copy/wrap/cancel polish (#181); readable control states, quiet background, and sign-in account/browser display (#183); locked keyring banner/retry and mid-session 401 handling (#187) | Merged | #173–#177, #181, #183, #187 |
+| CI/CD | Release builds (x86_64 and aarch64) with an installer; gated core deploy; `make lint-lessons` with 9 encoded checks; dependency bumps (`actions/setup-node` #191, `astral-sh/setup-uv` #192) | Merged | #178, #191, #192 |
+| Live fixes & setup | Logging, keyring and auto-connect, task history, `--self-test`, harness model ids, stale-token re-adopt, 409 handling (#179); roadmap v1 doc (#180); Wrangler deploy error + repo Wrangler (#182); fast Worker cold start via lazy OpenRouter SDK (#184); preserve access token unless `--rotate-token` (#185); sandbox stop reason + clean teardown in Diagnostics (#186) | Merged | #179, #180, #182, #184–#186 |
 
 ### Next
 
-| Unit | What | Done when |
-|---|---|---|
-| OC-101 | **Diagnostics: full test suite.** The Diagnostics page runs every check the app knows, grouped by area, with the same live rows, timers and fix text as today's 18-row chain: core chain, harness, OpenRouter, MCP, plugins, APIs and memory. Each run is kept so you can compare it with the last one, and "Copy diagnostics" covers the whole suite. | Every group has at least one live check and one failure-path check proven on a fake; `--self-test` runs the same suite headless |
-| OC-102 | **Per-tab tests in Settings.** Each Settings tab gets a "Test this" button that runs only its group, inline:<br>• **Agent harness:** installed, version, model id understood (`openrouter/` mapping), provider configured, a dry run where the harness has one<br>• **OpenRouter:** key valid, limit and usage, model list, generation lookup, OAuth callback reachable<br>• **MCP:** each configured server reachable, tools listed, call timeouts<br>• **Plugins:** manifest valid, permissions granted, load and unload<br>• **APIs:** custom OpenAI-compatible endpoint, Cloudflare API scopes, AI Gateway route<br>• **Memory:** write, recall with a citation, delete, audit chain verifies | Each tab's button shows PASS/FAIL rows with a reason and a fix; results feed OC-101 |
-| OC-103 | **MCP tab** in Settings: add, edit and remove MCP servers; per-server tool list; enable per task | Servers configured in the app are usable by the Built-in harness |
-| OC-104 | **Plugins tab** in Settings (former U21): install, enable, permissions | One first-party plugin installs and runs |
-| OC-105 | **APIs tab** in Settings: custom endpoints, Cloudflare API and AI Gateway status in one place | Replaces the scattered endpoint fields |
-| OC-106 | Clear on/off control states and a subtle ambient background with a reduced-motion setting | Pixel tests per control type; idle CPU under 2% |
-| OC-107 | Workspace gaps: Attach, inline model picker, live terminal streaming in the Computer panel, sign-in browser/profile chooser | Each one works against the live core |
-| OC-108 | Cloudflare Access with service tokens for the desktop, `oc` and the wizard | Access on, with no lockout |
-| OC-109 | "Your own server" onboarding: self-host the core on one of your own servers over SSH and a private network | Setup and the full suite pass against a self-hosted core |
-| OC-110 | CI core deploy secret `CLOUDFLARE_API_TOKEN`, scoped | The deploy-core job runs green on main |
+| Unit | What | Status | Done when |
+|---|---|---|---|
+| OC-101 | **Diagnostics: full test suite.** The Diagnostics page runs every check the app knows, grouped by area, with the same live rows, timers and fix text as today's 18-row chain: core chain, harness, OpenRouter, MCP, plugins, APIs and memory. Each run is kept so you can compare it with the last one, and "Copy diagnostics" covers the whole suite. | Open | Every group has at least one live check and one failure-path check proven on a fake; `--self-test` runs the same suite headless |
+| OC-102 | **Per-tab tests in Settings.** Each Settings tab gets a "Test this" button that runs only its group, inline:<br>• **Agent harness:** installed, version, model id understood (`openrouter/` mapping), provider configured, a dry run where the harness has one<br>• **OpenRouter:** key valid, limit and usage, model list, generation lookup, OAuth callback reachable<br>• **MCP:** each configured server reachable, tools listed, call timeouts<br>• **Plugins:** manifest valid, permissions granted, load and unload<br>• **APIs:** custom OpenAI-compatible endpoint, Cloudflare API scopes, AI Gateway route<br>• **Memory:** write, recall with a citation, delete, audit chain verifies | Open | Each tab's button shows PASS/FAIL rows with a reason and a fix; results feed OC-101 |
+| OC-103 | **MCP tab** in Settings: add, edit and remove MCP servers; per-server tool list; enable per task | Open | Servers configured in the app are usable by the Built-in harness |
+| OC-104 | **Plugins tab** in Settings (former U21): install, enable, permissions | Open | One first-party plugin installs and runs |
+| OC-105 | **APIs tab** in Settings: custom endpoints, Cloudflare API and AI Gateway status in one place | Open | Replaces the scattered endpoint fields |
+| OC-106 | Clear on/off control states and a subtle ambient background with a reduced-motion setting | Partial (#183) | Pixel tests per control type; idle CPU under 2% |
+| OC-107 | Workspace gaps: Attach, inline model picker, live terminal streaming in the Computer panel, sign-in browser/profile chooser | Partial (#183 sign-in browser display) | Each one works against the live core |
+| OC-108 | Cloudflare Access with service tokens for the desktop, `oc` and the wizard | Open | Access on, with no lockout |
+| OC-109 | "Your own server" onboarding: self-host the core on one of your own servers over SSH and a private network | Open | Setup and the full suite pass against a self-hosted core |
+| OC-110 | CI core deploy secret `CLOUDFLARE_API_TOKEN`, scoped | Open | The deploy-core job runs green on main |
 
 Board: Tallyline project "Open Computer" (TLY-576 to TLY-581, plus a ticket for OC-101/OC-102).
 
@@ -197,37 +197,34 @@ Board: Tallyline project "Open Computer" (TLY-576 to TLY-581, plus a ticket for 
 These merged to `main` after the unit table above was last reconciled. They are not all tracked as OC units;
 the table rows keep their last verified state. Read [docs/FEATURES.md](docs/FEATURES.md) as of 2026-10-14.
 
-| Area | What | PRs |
-|---|---|---|
-| Device plane | Personal Computer device plane: registry, signed step envelopes, device placement target, remote pull relay, agent mode, device fleet view in the console | #52 (plan), #53, #54, #57, #59 |
-| Sandbox backends | SPACE backend skeleton and adapter seam, live wiring, production path, egress binding, backend conformance suite, host decision runbook | #56, #60, #61, #66, #67, #69 |
-| Placement | Blocked target when the local endpoint is dead, instead of crash-landing | #64 |
-| Console | React front door modeled on Perplexity Computer, with voice | #62 |
-| Telemetry | Optional fields omitted rather than sent as null | #65 |
-| Observability | Stage 0: brainstorm and staged plan (#70). Stage 1: structured logging foundation, OpenRouter attribution and cost capture, real spend into the cost ledger (#72). Stage 2: structured logging in every service and the `python -m oc.obs tail` trace timeline (#73). Guide: [docs/runbooks/observability.md](docs/runbooks/observability.md) | #70, #72, #73 |
-| Observability, Stage 3 plan | Replan around an optional Postgres or Supabase sink (off unless `OC_OBS_SINK_POSTGRES_URL` is set), shipped from the local NDJSON files so the database never affects a run. Docs only; the sink itself is not built | #74 |
-| Orchestrator | Live goal run fixes: one shared sandbox per run, dependency outputs in step prompts, nonzero exit reported as a real failure, code-running steps no longer demoted to a chat endpoint | #75 |
-| Console | Per-step run times and, when the model returns it, a collapsible Thinking view | #76 |
-| Agents | Long-horizon agent orchestrator, slice 1: planner loop with a budget and approvals, ACP worker (OpenCode first), read-only job trail API. Job trail rows are redacted and size-capped before the console serves them (#79) | #77, #79 |
-| Agents | Review hardening (budget cap, risky-flag and build/test rules, cumulative cost, job_end on errors, console XSS) (#81); slice 2 sandbox launcher (#84); slice 3 job resume, console submit and approve, React agent-jobs view with trail, egress approval creates the S5 grant (#86). Fakes only; no live run yet | #81, #84, #86 |
-| Console | Legible step output (#83); React shell and page ports (#85, #92, #93, #94); Approvals card fields (#96); one goal box with an effort picker (#95) | #83, #85, #92-#96 |
-| Orchestrator | Run resilience R1+R2: transient retry and requeue on outage (#89); R3 step-script contract (#90) | #87, #89, #90 |
-| Hygiene | Personal device names, domains and paths removed; hygiene test widened (#98) | #98 |
+| Area | What | Status | PRs |
+|---|---|---|---|
+| Device plane | Personal Computer device plane: registry, signed step envelopes, device placement target, remote pull relay, agent mode, device fleet view in the console | Merged | #52 (plan), #53, #54, #57, #59 |
+| Sandbox backends | SPACE backend skeleton and adapter seam, live wiring, production path, egress binding, backend conformance suite, host decision runbook | Merged | #56, #60, #61, #66, #67, #69 |
+| Placement | Blocked target when the local endpoint is dead, instead of crash-landing | Merged | #64 |
+| Console | React front door modeled on Perplexity Computer, with voice | Merged | #62 |
+| Telemetry | Optional fields omitted rather than sent as null | Merged | #65 |
+| Observability | Stage 0: brainstorm and staged plan (#70). Stage 1: structured logging foundation, OpenRouter attribution and cost capture, real spend into the cost ledger (#72). Stage 2: structured logging in every service and the `python -m oc.obs tail` trace timeline (#73). Guide: [docs/runbooks/observability.md](docs/runbooks/observability.md) | Merged | #70, #72, #73 |
+| Observability, Stage 3 plan | Replan around an optional Postgres or Supabase sink (off unless `OC_OBS_SINK_POSTGRES_URL` is set), shipped from the local NDJSON files so the database never affects a run. Docs only; the sink itself is not built | Merged (docs only) | #74 |
+| Orchestrator | Live goal run fixes: one shared sandbox per run, dependency outputs in step prompts, nonzero exit reported as a real failure, code-running steps no longer demoted to a chat endpoint | Merged | #75 |
+| Console | Per-step run times and, when the model returns it, a collapsible Thinking view | Merged | #76 |
+| Agents | Long-horizon agent orchestrator, slice 1: planner loop with a budget and approvals, ACP worker (OpenCode first), read-only job trail API. Job trail rows are redacted and size-capped before the console serves them (#79) | Merged | #77, #79 |
+| Agents | Review hardening (budget cap, risky-flag and build/test rules, cumulative cost, job_end on errors, console XSS) (#81); slice 2 sandbox launcher (#84); slice 3 job resume, console submit and approve, React agent-jobs view with trail, egress approval creates the S5 grant (#86). Fakes only; no live run yet | Merged | #81, #84, #86 |
+| Console | Legible step output (#83); React shell and page ports (#85, #92, #93, #94); Approvals card fields (#96); one goal box with an effort picker (#95) | Merged | #83, #85, #92-#96 |
+| Orchestrator | Run resilience R1+R2: transient retry and requeue on outage (#89); R3 step-script contract (#90) | Merged | #87, #89, #90 |
+| Threads | Memory file that survives compaction, and mechanical confirm classes (#166) | Merged | #166 |
+| Skills | Capability catalog, run-side resolution, and image install hash verification (#164) | Merged | #164 |
+| Hygiene | Personal device names, domains and paths removed; hygiene test widened (#98) | Merged | #98 |
 
 ## Open work
 
 As of 2026-10-31 the pull requests listed above are all merged. The review fixes for the run sandbox lifecycle and dependency outputs landed in [#80](https://github.com/duketopceo/open-computer/pull/80). #75, #76 and #77 landed on `main` together as
 one squash commit (`4356ff5`). What is still to do:
 
-- **Observability Stage 3:** build the optional Postgres or Supabase sink from the merged plan. Open questions are
-  in the plan's "Needs the maintainer" section. Later stages: vendor-neutral export recipes and console cost
-  views read from the store (see the [plan](docs/plans/2026-10-28-001-feat-observability-and-cost-telemetry-plan.md)).
-- **Agent orchestrator, later slices:** production planner and launcher wiring (today nothing outside tests calls
-  `configure_runner`, so a job submitted from the console stays `queued`), finish-in-a-PR tooling, front doors,
-  data-engineering guardrails, release-binary pinning and a live acceptance run (the sandbox launcher, job resume,
-  console submit and approve and the React trail view have merged: #84, #86).
-  See [docs/plans/2026-10-29-001-feat-agent-orchestrator-plan.md](docs/plans/2026-10-29-001-feat-agent-orchestrator-plan.md).
-- **Goal runs end to end:** the fixes in #75 have not yet been confirmed by a real live run.
+- [ ] **Observability Stage 3:** build the optional Postgres or Supabase sink from the merged plan. Open questions are in the plan's "Needs the maintainer" section. Later stages: vendor-neutral export recipes and console cost views read from the store (see the [plan](docs/plans/2026-10-28-001-feat-observability-and-cost-telemetry-plan.md)).
+- [ ] **Agent orchestrator, later slices:** production planner and launcher wiring (today nothing outside tests calls `configure_runner`, so a job submitted from the console stays `queued`), finish-in-a-PR tooling, front doors, data-engineering guardrails, release-binary pinning and a live acceptance run (the sandbox launcher, job resume, console submit and approve and the React trail view have merged: #84, #86). See [docs/plans/2026-10-29-001-feat-agent-orchestrator-plan.md](docs/plans/2026-10-29-001-feat-agent-orchestrator-plan.md).
+- [ ] **Goal runs end to end:** the fixes in #75 have not yet been confirmed by a real live run.
+
 ## Program tracks (post-MVP, 2026-10-30)
 
 Plans in `docs/plans/` mapped to one board. Status verified against main.
@@ -235,15 +232,15 @@ Plans in `docs/plans/` mapped to one board. Status verified against main.
 | Track | Plan | Status | Next |
 |---|---|---|---|
 | MVP backlog | this file, OC-001..066 | core shipped | open cells above |
-| SPACE execplane backend | 2026-10-19-001 | S0–S7 shipped + live-verified (R2[space] PASS, SPACE_EGRESS_ROUTED=1) | S4 credential-boundary v2 + routed gateway (parked) |
+| SPACE execplane backend | 2026-10-19-001 | done live — S0–S7 shipped + live-verified (R2[space] PASS, SPACE_EGRESS_ROUTED=1) | S4 credential-boundary v2 + routed gateway (parked) |
 | ECW guest egress fix | (runbook PR #82) | done live — `accept_local` sysctl + two-layer masq in `oc-ecw-egress@` watchers on all 5 workers | upstream ECW patch |
-| Device plane | 2026-10-16-001, 2026-10-19-002 | mailbox, parked steps, transports shipped | — |
-| Observability + cost telemetry | 2026-10-28-001 | stages 1–2 live (#72, #73; Glitchtip + tallyline) | stage 3 sink, 4–5 |
-| Agent orchestrator | 2026-10-29-001, 2026-10-30-002 (sandbox launcher), 2026-10-30-1346 (resume + console) | slices 1-3 merged (#77, #79, #80, #81, #84, #86); fakes only | roadmap item 2: wire the production planner and launcher so submitted jobs run; then finish-in-a-PR |
-| Effort composer | 2026-10-31-001 | OC-067 merged (#95) | folded into the chat product below |
+| Device plane | 2026-10-16-001, 2026-10-19-002 | shipped — mailbox, parked steps, transports shipped | — |
+| Observability + cost telemetry | 2026-10-28-001 | partial — stages 1–2 live (#72, #73; Glitchtip + tallyline) | stage 3 sink, 4–5 |
+| Agent orchestrator | 2026-10-29-001, 2026-10-30-002 (sandbox launcher), 2026-10-30-1346 (resume + console) | partial — slices 1-3 merged (#77, #79, #80, #81, #84, #86); fakes only | roadmap item 2: wire the production planner and launcher so submitted jobs run; then finish-in-a-PR |
+| Effort composer | 2026-10-31-001 | merged — OC-067 merged (#95) | folded into the chat product below |
 | Chat agent product | 2026-10-31-003 | planned (OC-068..OC-091) | Phase 0: OC-068 routing truth, OC-069 run page truth; then tokens, catalog and React move (OC-086, 087, 089), the shell, home composer, then threads. Supersedes the nav and direction of 2026-10-31-002 (#97) |
-| Unified UI shell | 2026-10-30-001, 2026-10-30-003 | merged: legible output (#83), React shell + pages (#85, #92, #93, #94), Approvals card fields (#96); only `/runs/new` and `/runs/<run_id>` still server-rendered | finish the full move per 2026-10-30-003 and OC-089 (the two run pages, cutover deleting old `page_*` renderers and `console.css`), U2 step activity, U3 onboarding |
-| Run resilience | 2026-10-30-002 | R1 + R2 merged (#89), R3 merged (#90), R4 default egress allowlist + one up-front approval | R6 resume affordance ← **next**, then R5 planner determinism |
+| Unified UI shell | 2026-10-30-001, 2026-10-30-003 | partial — merged: legible output (#83), React shell + pages (#85, #92, #93, #94), Approvals card fields (#96); only `/runs/new` and `/runs/<run_id>` still server-rendered | finish the full move per 2026-10-30-003 and OC-089 (the two run pages, cutover deleting old `page_*` renderers and `console.css`), U2 step activity, U3 onboarding |
+| Run resilience | 2026-10-30-002 | partial — R1 + R2 merged (#89), R3 merged (#90), R4 default egress allowlist + one up-front approval | R6 resume affordance ← **next**, then R5 planner determinism |
 
 ## Product direction (owner, 2026-10-11; reaffirmed 2026-10-31)
 
@@ -257,17 +254,13 @@ and schema and do not define a second one.
 
 ## Open decisions (OC-002)
 
-- Package/registry name: other projects use "open-computer" (see FEATURES.md, conflicts section); the name is
-  permanent once published to a registry. Decide before OC-058/OC-059.
-- Router: keep and shrink (it is the engine layer behind the placement function) or delete. Default until
-  decided: keep.
-- fsproto: keep (code exists and is tested); fix the deviations (OC-019).
-- Premium models: none as defaults (see Spend rule).
+- [ ] Package/registry name: other projects use "open-computer" (see FEATURES.md, conflicts section); the name is permanent once published to a registry. Decide before OC-058/OC-059.
+- [ ] Router: keep and shrink (it is the engine layer behind the placement function) or delete. Default until decided: keep.
+- [ ] fsproto: keep (code exists and is tested); fix the deviations (OC-019).
+- [ ] Premium models: none as defaults (see Spend rule).
 
 ## Open questions carried from the original roadmap
 
 - OpenShell v0.1.0 is fresh (2026-09-28): expect sharp edges; pin the version.
-- CubeSandbox is Apache-2.0 (verified 2026-10-10); cold boot < 100 ms and byte-identical rollback are
-  claims from its docs, not measurements here (OC-030, OC-031).
-- Router choice was benched: hosted pplx-decider reached 86.7% route and tier accuracy at about
-  $0.000004 per decision ([results](docs/router-bench-results.md)). The router kept as a thin chain.
+- CubeSandbox is Apache-2.0 (verified 2026-10-10); cold boot < 100 ms and byte-identical rollback are claims from its docs, not measurements here (OC-030, OC-031).
+- Router choice was benched: hosted pplx-decider reached 86.7% route and tier accuracy at about $0.000004 per decision ([results](docs/router-bench-results.md)). The router kept as a thin chain.
